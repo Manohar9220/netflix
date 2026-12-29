@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flixora | Movies and TV Shows</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <a href="#" class="logo" data-view="home">FLIXORA</a>
+
+    <nav class="nav-links" aria-label="Main">
+      <button class="nav-link active" data-view="home">Home</button>
+      <button class="nav-link" data-view="tv">TV Shows</button>
+      <button class="nav-link" data-view="movies">Movies</button>
+      <button class="nav-link" data-view="mylist">My List <span class="badge" id="listCount">0</span></button>
+    </nav>
+
+    <div class="nav-right">
+      <div class="search" id="search">
+        <button class="search-toggle" id="searchToggle" aria-label="Open search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </button>
+        <input type="search" id="searchInput" placeholder="Title, genre or year" aria-label="Search titles">
+      </div>
+
+      <div class="profile">
+        <button class="avatar" id="avatar" aria-label="Profile menu" aria-expanded="false">
+          <svg viewBox="0 0 32 32"><circle cx="10" cy="13" r="2"/><circle cx="22" cy="13" r="2"/><path d="M9 21q7 6 14 0"/></svg>
+        </button>
+        <div class="profile-menu" id="profileMenu" hidden>
+          <p>Hi, Movie Fan</p>
+          <button data-view="mylist">My List</button>
+          <button id="clearList">Clear My List</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Featured banner (filled by JavaScript) -->
+    <section class="hero" id="hero">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-content" id="heroContent">
+        <p class="hero-tag">Featured tonight</p>
+        <h1 id="heroTitle"></h1>
+        <p class="meta" id="heroMeta"></p>
+        <p class="hero-desc" id="heroDesc"></p>
+        <div class="actions">
+          <button class="btn btn-play" id="heroPlay">▶ Play</button>
+          <button class="btn btn-info" id="heroInfo">ⓘ More Info</button>
+          <button class="btn btn-round" id="heroList" aria-label="Add to My List">+</button>
+        </div>
+      </div>
+      <div class="hero-dots" id="heroDots"></div>
+    </section>
+
+    <!-- Category filter buttons -->
+    <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+
+    <!-- Movie rows or result grid -->
+    <div id="content" aria-live="polite"></div>
+  </main>
+
+  <footer>
+    <p class="logo">FLIXORA</p>
+    <p>A fan-made learning project. Not affiliated with any streaming service. Ratings are sample data.</p>
+  </footer>
+
+  <!-- Details / player modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-body">
+        <h2 id="modalTitle"></h2>
+        <p class="meta" id="modalMeta"></p>
+        <p id="modalDesc"></p>
+        <div class="actions">
+          <button class="btn btn-play" id="modalPlay">▶ Play</button>
+          <button class="btn btn-info" id="modalList">+ My List</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
